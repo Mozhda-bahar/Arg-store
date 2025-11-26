@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>mozhda project</title>
+  <link rel="stylesheet" href="index.css">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <!-- Vazirmatn from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 RTL -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+  <!-- topbar -->
+  <header class="topbar bg-primary text-light">
+    <div class="d-flex align-items-center gap-2">
+      <button id="btnToggle" class="btn btn-light" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="brand-title text-light">فروشگاه ارگ</div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <!-- notifications dropdown -->
+      <div class="dropdown">
+        <button class="btn icon-btn dropdown-toggle" type="button" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="notifDropdown">
+          <li><h6 class="dropdown-header">اعلان‌ها</h6></li>
+          <li><a class="dropdown-item" href="#"><strong>سفارش جدید:</strong> سفارش #۱۲۳ ثبت </a></li>
+          <li><a class="dropdown-item" href="#"><strong>کاربر جدید:</strong> کاربر جدیدی ثبت نام کرد</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-center" href="#">مشاهده همه پیامک های ما</a></li>
+        </ul>
+      </div>
+
+      <!-- messages dropdown -->
+      <div class="dropdown">
+        <button class="btn icon-btn position-relative dropdown-toggle" id="msgDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-regular fa-envelope"></i>
+          <span class="badge-dot">9</span>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="msgDropdown">
+          <li><h6 class="dropdown-header">پیام‌ها</h6></li>
+          <li><a class="dropdown-item" href="#"><strong>:نجمه</strong>سلام، یک بسته ماکارانی چند است؟</a></li>
+          <li><a class="dropdown-item" href="#"><strong>:ملیحه</strong> فروشگاه شما در کجا موفقیت دارد.</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-center" href="#">مشاهده همه پیام‌ها</a></li>
+        </ul>
+      </div>
+
+      <!-- profile dropdown -->
+      <div class="dropdown">
+        <button class="btn d-flex align-items-center gap-2 border-0 bg-transparent dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <div class="text-end">
+            <div style="font-weight:700">مژده بهار</div>
+            <div style="color:var(--muted);font-size:13px">سوپر ادمین</div>
+          </div>
+          <img src="images/OIP (13).jfif" alt="avatar" class="rounded-circle" width="44" height="44" />
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="profileDropdown">
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user me-2"></i>پروفایل من</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear me-2"></i>تنظیمات</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-right-from-bracket me-2"></i>خروج</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- sidebar -->
+  <aside id="sidebar" class="bg-primary text-light">
+    <ul class="nav flex-column">
+
+      <li class="nav-item mb-1">
+        <a class="nav-link" href="#"><i class="fa-solid fa-table-cells-large"></i> داشبورد</a>
+      </li>
+
+      <!-- sidebar item with dropdown -->
+      <li class="nav-item mb-1">
+        <button class="sb-collapse-btn collapsed w-100" data-bs-toggle="collapse" data-bs-target="#storeMenu" aria-expanded="false">
+          <span class="d-flex align-items-center"><i class="fa-solid fa-store"></i> فروشگاه</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="collapse" id="storeMenu">
+          <ul class="nav flex-column ps-3">
+            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-list"></i> دسته‌بندی‌ها</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-tag"></i> برچسب‌ها</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-star"></i> محصولات ویژه</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- another dropdown -->
+      <li class="nav-item mb-1">
+        <button class="sb-collapse-btn collapsed w-100" data-bs-toggle="collapse" data-bs-target="#ordersMenu" aria-expanded="false">
+          <span class="d-flex align-items-center"><i class="fa-solid fa-cart-shopping"></i> سفارشات</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="collapse" id="ordersMenu">
+          <ul class="nav flex-column ps-3">
+            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-clock"></i> در انتظار</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-check"></i> تکمیل‌شده</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-xmark"></i> کنسل‌شده</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item mb-1"><a class="nav-link" href="threee.html"><i class="fa-solid fa-box"></i> محصولات</a></li>
+      <li class="nav-item mb-1"><a class="nav-link" href="#"><i class="fa-solid fa-percent"></i> تخفیف‌ها</a></li>
+
+      <li class="nav-item mt-3">
+        <hr />
+        <div style="font-weight:700;color:#1e3bad;padding:8px 12px">ابزارها</div>
+      </li>
+
+      <li class="nav-item mb-1"><a class="nav-link" href="#"><i class="fa-solid fa-users"></i> کاربران</a></li>
+      <li class="nav-item mb-1"><a class="nav-link" href="#"><i class="fa-solid fa-comments"></i> کامنت‌ها</a></li>
+      <li class="nav-item mb-1"><a class="nav-link" href="#"><i class="fa-solid fa-chart-line"></i> گزارشات</a></li>
+    </ul>
+  </aside>
+
+  <!-- main content -->
+  <main class="content" id="mainContent">
+    <div class="row">
+      <div class="col-md-8 col-12">
+        <div class="row">
+            <!-- stat cards -->
+     <div class="row g-3">
+                        <div class="col-6 col-xl-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <div class="stats-icon  bg1">
+                                                <i class="bi bi-eye-fill lh-0"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h6 class="fs-7 text-muted">بازدید شده ها</h6>
+                                            <h6 class="fw-bold mb-0  purecounter" data-purecounter-start="0"  data-purecounter-end="9654700">0</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                             </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                             <div class="card">
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <div class="stats-icon  bg2">
+                                                <i class="bi bi-person-fill lh-0"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h6 class="fs-7 text-muted">دنبال کننده ها</h6>
+                                            <h6 class="fw-bold mb-0  purecounter" data-purecounter-start="0"  data-purecounter-end="8969854">0</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                             </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                              <div class="card">
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <div class="stats-icon bg3">
+                                                <i class="bi bi-person-plus lh-0"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h6 class="fs-7 text-muted">درخواست ها</h6>
+                                            <h6 class="fw-bold mb-0  purecounter" data-purecounter-start="0"  data-purecounter-end="9876">0</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                             </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                              <div class="card">
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <div class="stats-icon bg4">
+                                                <i class="bi bi-bookmark-dash-fill lh-0"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h6 class="fs-7 text-muted">ذخیره شده</h6>
+                                            <h6 class="fw-bold mb-0  purecounter" data-purecounter-start="0"  data-purecounter-end="2580">0</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                             </div>
+                        </div>
+                    </div>
+        </div>
+                            <!-- chart -->
+   <div class="simple-bar-chart">
+    <div class="item" style="--clr: #43f40e; --val: 80">
+        <div class="label">میزان فروشات روزانه</div>
+        <div class="value">50%</div>
+    </div>
+
+    <div class="item" style="--clr: #f98d09; --val: 70">
+        <div class="label">فروش ماهانه</div>
+        <div class="value">90%</div>
+    </div>
+
+    <div class="item" style="--clr: #f31057; --val: 100">
+        <div class="label">رضایت شما</div>
+        <div class="value">60%</div>
+    </div>
+
+    <div class="item" style="--clr: #ecf812; --val: 10">
+        <div class="label">شکایات شما</div>
+        <div class="value">30%</div>
+    </div>
+
+    <div class="item" style="--clr: #963D97; --val: 90">
+        <div class="label">خدمات رسانی </div>
+        <div class="value">100%</div>
+    </div>
+
+    <div class="item" style="--clr: #069CDB; --val: 100">
+        <div class="label">موفقیت ما</div>
+        <div class="value">80%</div>
+    </div>
+</div>
+  
+    <div class="row mt-4">
+          <div class="col-md-5 mb-3 ">
+            <!-- progress bars -->
+      <div>
+        <div class="card-progress">
+          <h6 class="mb-3">فیصدی میزان خرید و فروشات   </h6>
+          <div class="prog-row">
+            <div class="prog-item">
+              <div class="prog-label">فروشات روزانه</div>
+              <div style="flex:1">
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" style="width:80%; background:#f4ab1b" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-top:6px">فروشات روزانه رو به پیشرفت است</div>
+              </div>
+            </div>
+
+            <div class="prog-item">
+              <div class="prog-label">میزان درخواستی</div>
+              <div style="flex:1">
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" style="width:66%; background:#c0d319" aria-valuenow="55"></div>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-top:6px">درخواستی ها در حال افزایش است</div>
+              </div>
+            </div>
+
+            <div class="prog-item">
+              <div class="prog-label">میزان رضایتمندی شما</div>
+              <div style="flex:1">
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" style="width:90%; background:#3283f4" aria-valuenow="75"></div>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-top:6px" >رضایت شما افتخار ماست</div>
+              </div>
+            </div>
+
+            <div class="prog-item">
+              <div class="prog-label">فروش هدف</div>
+              <div style="flex:1">
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" style="width:99%; background:#22fe05d0" aria-valuenow="40"></div>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-top:6px">پشتبانی شما را تقاضامندیم</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+  
+          </div>
+          <div class="col-md-7 ">
+             <!-- comments table -->
+            <div class="container">
+    <div class="comment-card">
+      <!-- عنوان -->
+      <p>آخرین کامنت‌ها</p>
+
+      <!-- جدول کامنت‌ها -->
+      <table class="table">
+        <thead>
+          <tr>
+            <th>تصویر</th>
+            <th>نام کاربری</th>
+            <th>کامنت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="images/beutiful.jpg" class="avatar1" alt=" ۱"></td>
+            <td><small> نجمه</small></td>
+            <td> <small>ما از محصولات شما رضایتمندی کامل داریم.سپاس فراوان از زحمات تان!</small></td>
+          </tr>
+          <tr>
+            <td><img src="images/hat.jpg" class="avatar1" alt=" ۲"></td>
+           <td><small>پوران</small></td>
+             <td> <small>بخش خدمات به سرعت پاسخ سوالات مارا میدهند سپاسگذاریم.</small></td>
+          </tr>
+          <tr>
+            <td><img src="images/photo_2020-06-12_11-47-33.jpg" class="avatar1" alt=" ۳"></td>
+            <td><small>ملیحه</small></td>
+            <td> <small>خیلی خوشحال هستم که میتوانم از مشاوره های  این فروشگاه و محصولات آن بهره ببرم.</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+          </div>
+        </div>
+
+
+      </div>
+      <div class="col-md-4 col-12">
+        <div class=" py-4 ">
+
+      <!-- پروفاnajmah -->
+      <div class="d-flex align-items-center mb-3 bg-light p-3 shadow rounded">
+        <img src="images/OIP (13).jfif" alt="عکس علی" class="profile-img me-3">
+        <div>
+          <h5 class="mb-0">مژده بهار</h5>
+          <small class="text-muted">mozhdaqambari@gmaile.com</small>
+        </div>
+      </div>
+    <div class="card card1 p-3 shadow-sm">
+
+      <!-- عنوان لیست -->
+         <div class="section-title">افتخار کار با شما را داریم</div>
+
+      <!-- لیست کاربران -->
+      <div id="userList ">
+        <div class="d-flex align-items-center mb-3">
+          <img src="images/m.jpg" class="avatar me-3" alt="آواتار ۱">
+          <div>
+            <div>مدیریت بخش خدمات</div>
+            <small class="text-muted"> حمیده محتشم</small>
+          </div>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <img src="images/photo_2020-05-18_03-25-51.jpg" class="avatar me-3" alt="آواتار ۲">
+          <div>
+            <div>مسوول بخش حسابداری</div>
+            <small class="text-muted">ریحانه یوسفی</small>
+          </div>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <img src="images/testimonials-1.jpg" class="avatar me-3" alt="آواتار ۳">
+          <div>
+            <div>عرضه کننده و خدمات مشتریات</div>
+            <small class="text-muted">سجاد نیکزاد</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- دکمه -->
+      <div class="text-center mt-3">
+        <button class="btn btn-custom">نمایش کاربران</button>
+      </div>
+    </div>
+       </div>
+        <!-- bottom three cards -->
+     <!-- the circle one -->
+  <div class="card mt-4">
+                        <div class="card-header"><h5 class="fw-bold mb-0">محصولات فروشگاه ارگ</h5> </div>
+                        <div class="card-body">
+                             <div id="my" style="height: 300px; width: 200px;" ></div>
+                        </div>
+                      </div>
+     
+
+    
+    </div>
+
+      </div>
+    </div>
+    
+    
+
+   
+
+    <!-- bottom three cards -->
+    
+
+    <!-- footer spacer -->
+    <div style="height:40px"></div>
+  </main>
+
+  <!-- scripts -->
+  <script>
+    // Sidebar toggle logic (desktop: hide, mobile: slide in)
+    const sidebar = document.getElementById('sidebar');
+    const btnToggle = document.getElementById('btnToggle');
+    const mainContent = document.getElementById('mainContent');
+
+    function updateLayoutOnResize(){
+      if(window.innerWidth <= 991){
+        sidebar.classList.add('hide');
+        mainContent.classList.add('full');
+      } else {
+        sidebar.classList.remove('show');
+        sidebar.classList.remove('hide');
+        mainContent.classList.remove('full');
+      }
+    }
+    updateLayoutOnResize();
+    window.addEventListener('resize', updateLayoutOnResize);
+
+    btnToggle.addEventListener('click', function(){
+      if(window.innerWidth <= 991){
+        sidebar.classList.toggle('show');
+      } else {
+        sidebar.classList.toggle('hide');
+        mainContent.style.marginRight = sidebar.classList.contains('hide') ? '20px' : '280px';
+      }
+    });
+
+    // rotate chevrons on collapse show/hide
+    document.querySelectorAll('.sb-collapse-btn').forEach(btn=>{
+      const target = document.querySelector(btn.getAttribute('data-bs-target'));
+      // on show
+      target.addEventListener('show.bs.collapse', ()=> btn.classList.remove('collapsed'));
+      target.addEventListener('hide.bs.collapse', ()=> btn.classList.add('collapsed'));
+    });
+
+  
+      type: 'doughnut',
+      data: {
+        labels:['پرداختی های  موفق','پرداختی های ناموفق'],
+        datasets:[{
+          data:[90,10],
+          backgroundColor:['green','red'],
+          hoverOffset:6,
+          cutout:'70%'
+        }]
+      },
+      options:{
+        responsive:true,
+        plugins:{ legend:{ display:false } },
+        animation:{ animateRotate:true, animateScale:true }
+      }
+    });
+  </script>
+
+
+ <!-- Resources -->
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+<script src="./js/chart.js/charrt2.js"></script>
+
+ <script>
+document.addEventListener('alpine:init', () => {
+  Alpine.data('sidebarApp', () => ({
+    sidebarOpen: true,
+    dropdown1: false,
+    dropdown2: false,
+    dropdown3: false,
+    dropdown4: false,
+    dropdown5: false,
+    toggleSidebar() {
+      this.sidebarOpen = !this.sidebarOpen
+    }
+  }))
+})
+</script>
+
+
+<!-- Resources -->
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+
+ <!-- Bootstrap JS Bundle شامل Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- اسکریپت‌ها -->
+<!-- کتابخانه شمارنده PureCounter -->
+<script src="https://cdn.jsdelivr.net/npm/@srexi/purecounterjs/dist/purecounter_vanilla.js"></script>
+
+<!-- کتابخانه Alpine.js -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.0/dist/cdn.min.js"></script>
+
+<!-- فعال‌سازی شمارنده -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    new PureCounter(); // شروع خودکار شمارنده هنگام باز شدن صفحه
+  });
+</script>
+
+
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+
+<script src="charrt2.js"></script>
+</body>
+</html>
